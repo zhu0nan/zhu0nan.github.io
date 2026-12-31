@@ -11,7 +11,7 @@ journalStyle.textContent = `
   --wash: #f7f1fc;
   --pink: #fff1f6;
   --serif: "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
-  --art: url("https://zhu0nan-images-r2.tsl020908.workers.dev/api/rfile/6f388add-44f1-4674-9196-88f6a6b94e95.png");
+  --art: url("https://zhu0nan-images-r2.tsl020908.workers.dev/api/rfile/969d6ed4-0254-4d6d-b2c3-1b14b873d597.png");
   background: var(--paper);
 }
 :root[data-color-mode="dark"] {
