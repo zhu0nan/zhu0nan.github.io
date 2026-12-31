@@ -1,140 +1,499 @@
-// Shared theme for the journal, posts and tag search.
-const journalStyle = document.createElement('style');
-journalStyle.textContent = `
-:root {
-  --paper: #fff;
-  --ink: #30283b;
-  --muted: #72667d;
-  --accent: #804695;
-  --rose: #ab3467;
-  --line: #ebdfef;
-  --wash: #f7f1fc;
-  --pink: #fff1f6;
-  --serif: "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
-  --art: url("https://zhu0nan-images-r2.tsl020908.workers.dev/api/rfile/6f388add-44f1-4674-9196-88f6a6b94e95.png");
-  background: var(--paper);
-}
-:root[data-color-mode="dark"] {
-  --paper:#191620; --ink:#f5ebfa; --muted:#c2b5cb; --accent:#dcb2ff;
-  --rose:#ffabca; --line:#40334c; --wash:#32263f; --pink:#402432;
-}
-html::before {
-  content:""; position:fixed; inset:0; pointer-events:none;
-  background:var(--art) center / 100% auto no-repeat;
-  mask-image:linear-gradient(transparent,black 9% 91%,transparent);
-}
-html[data-color-mode="dark"]::before {opacity:.23}
-html body {
-  position:relative; z-index:1; color:var(--ink); background:transparent;
-  max-width:900px; width:64%; margin:0 auto; padding:44px 24px 32px;
-  font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
-}
-#header {align-items:center;gap:16px;border-color:var(--line);padding-bottom:20px;margin-bottom:28px}
-#header:has(.blogTitle), #header .title-left {display:flex;align-items:center;flex-direction:column;gap:15px}
-#header:has(.blogTitle) {border:0;margin:0;padding:0}
-#header #avatarImg {
-  width:clamp(100px,10vw,138px); height:auto; aspect-ratio:1; object-fit:cover;
-  padding:4px; border:2px solid transparent; border-radius:50%;
-  background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(120deg,#f56899,#b08aee) border-box;
-  box-shadow:0 8px 30px #79376920; transform:none; transition:none;
-}
-#header .blogTitle,.postTitle,.tagTitle {
-  display:block; margin:0; font:700 clamp(26px,3vw,36px)/1.4 var(--serif);
-  letter-spacing:.055em; color:var(--ink); overflow-wrap:anywhere;
-}
-#header .blogTitle {letter-spacing:.14em;padding-left:.14em;white-space:nowrap}
-#header .title-right {display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 0 auto;flex-shrink:0}
-#header:has(.blogTitle) .title-right {margin:0}
-#header .title-right a.btn {
-  margin:0;display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;padding:0;border:1px solid var(--line);
-  background:var(--paper);color:var(--accent);border-radius:50%;box-shadow:none;
-}
-#header .title-right a.btn:hover {color:var(--rose);background:var(--pink)}
-#header .title-right svg {fill:currentColor}
-#header:has(.blogTitle) + #content > div:first-child {
-  margin:16px auto 28px!important;text-align:center;letter-spacing:.08em;
-  color:var(--muted);font:16px/1.8 var(--serif);
-}
-#header:has(.blogTitle) + #content > div:first-child::after {
-  content:"✦";display:block;margin:16px auto 0;width:148px;
-  background:linear-gradient(90deg,transparent,#ee96b7 39%,transparent 39% 61%,#bd9cea 61%,transparent) center/100% 1px no-repeat;
-  color:#be77ad;font-size:13px;
-}
-#content .SideNav {min-width:0;border:0!important;background:transparent}
-#content .SideNav-item {
-  padding:17px 12px; gap:10px; color:var(--ink); background:transparent;
-  border:0; border-bottom:1px solid var(--line);transition:background-color .18s;
-}
-#content .SideNav-item:hover {background-color:var(--wash);color:var(--accent)}
-.SideNav-item .SideNav-icon {color:var(--accent);margin-right:13px;flex-shrink:0}
-.SideNav-item:has(.svgTop1) .SideNav-icon {color:var(--rose)}
-.SideNav-item .listTitle {font-size:17px;font-weight:500;line-height:1.65}
-.SideNav-item .listLabels {align-items:center;gap:12px}
-.SideNav-item .Label {border:0;font-size:12px;font-weight:500;line-height:20px;margin:0}
-.SideNav-item .LabelName {background:var(--wash)!important;color:var(--accent)!important;padding:2px 10px}
-.SideNav-item .LabelName:has(a[href*="记录"]) {background:var(--pink)!important;color:var(--rose)!important}
-.SideNav-item .LabelName a {color:inherit!important}
-.SideNav-item .LabelTime {background:none!important;color:var(--muted)!important;font-variant-numeric:tabular-nums;padding:0}
-#postBody {background:transparent;color:var(--ink);font-size:17px;line-height:1.95;overflow-wrap:anywhere}
-#postBody p {margin-bottom:1.35em;text-align:justify}
-#postBody img {max-width:100%;height:auto;border-radius:10px}
-#postBody a,#footer a,.pagination a {color:var(--accent)}
-#postBody blockquote {border-color:var(--rose);color:var(--muted)}
-#footer {font-size:13px;line-height:1.9;margin-top:48px;color:var(--muted)}
-#taglabel .Label {border:0;border-radius:18px;padding:5px 12px;cursor:pointer}
-#header .subnav-search {display:flex;width:auto;min-width:0;margin:0}
-#header .subnav-search-input {min-width:0;flex:1}
-#header:has(.tagTitle) {flex-wrap:wrap}
-#header:has(.tagTitle) .title-right {max-width:100%;flex-shrink:1}
-@media(max-width:1050px){
-  html body {width:94%;padding:32px 20px;background:color-mix(in srgb,var(--paper) 94%,transparent)}
-  html::before {display:none}
-  html:has(.blogTitle)::before {
-    display:block;position:absolute;inset:0 0 auto;height: min(56.25vw,340px);
-    background-position:top center;mask-image:linear-gradient(black 48%,transparent);
-  }
-  html body:has(.blogTitle){background:none}
-  #header:has(.blogTitle){min-height:min(56.25vw,340px);justify-content:center}
-}
-@media(max-width:700px){
-  html body {width:100%;padding:24px 16px}
-  #header {flex-direction:column;align-items:center;text-align:center;gap:12px}
-  #header .title-right {margin:0;gap:8px}
-  #header .title-left {gap:10px}
-  #header:has(.blogTitle) + #content > div:first-child {font-size:14px;margin-bottom:12px!important}
-  #content .SideNav-item {padding:14px 3px}
-  .SideNav-item .listTitle {font-size:16px;white-space:normal;overflow-wrap:anywhere}
-  .SideNav-item .SideNav-icon {margin-right:8px}
-  .SideNav-item .LabelTime {display:none}
-  #postBody {font-size:16px;line-height:1.9}
-  #header .subnav-search {flex:1}
-  #header .subnav-search button {flex-shrink:0}
-  #header .subnav-search-input {width:100px}
-  #header .title-right a.btn {flex-shrink:0}
-}
-@media(prefers-reduced-motion:reduce){#content .SideNav-item{transition:none}}
-`;
-document.addEventListener('DOMContentLoaded', () => {
-  document.head.appendChild(journalStyle);
-  document.querySelectorAll('.title-right a[title]').forEach(link => {
-    link.setAttribute('aria-label', link.title);
-    if (!link.hasAttribute('href')) {
-      link.tabIndex = 0;
-      link.setAttribute('role', 'button');
-      link.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          link.click();
+document.addEventListener('DOMContentLoaded', function() {
+    
+
+    //下雨-------------------------------------------------------------------------------------------
+/*
+    let rainstyle = document.createElement('style');
+    rainstyle.type = 'text/css';
+    rainstyle.innerHTML = `
+        * {
+            padding: 0;
+            margin: 0;
         }
-      });
+        .raincontent {
+            width: 100%;
+            height: 100%;
+        }
+        #rainBox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+        .rain {
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.6));
+        }
+    `;
+    document.head.appendChild(rainstyle);
+
+    // 创建结构
+    let raincontent = document.createElement('div');
+    raincontent.classList.add('raincontent');
+    let rainBox = document.createElement('div');
+    rainBox.id = 'rainBox';
+    raincontent.appendChild(rainBox);
+    document.body.appendChild(raincontent);
+
+    // 获取rainBox元素
+    let box = document.getElementById('rainBox');
+
+    // 定义box的高度和宽度
+    let boxHeight = box.clientHeight;
+    let boxWidth = box.clientWidth;
+
+    // 窗口加载时更新box的高度和宽度
+    window.onload = function () {
+        boxHeight = box.clientHeight;
+        boxWidth = box.clientWidth;
+    };
+
+    // 窗口大小变化时更新box的高度和宽度
+    window.onresize = function () {
+        boxHeight = box.clientHeight;
+        boxWidth = box.clientWidth;
+    };
+
+    // 每隔50毫秒添加一个新的雨点
+    setInterval(() => {
+        // 创建一个新的div元素表示雨点
+        let rain = document.createElement('div');
+
+        // 添加类名'rain'到雨点元素
+        rain.classList.add('rain');
+
+        // 设置雨点的初始位置
+        rain.style.top = '0px';
+        rain.style.left = Math.random() * boxWidth + 'px';
+
+        // 设置雨点的随机透明度
+        rain.style.opacity = Math.random();
+
+        // 将雨点元素添加到rainBox中
+        box.appendChild(rain);
+
+        // 每隔20毫秒更新雨点的位置，使其下落
+        let race = 1;
+        let timer = setInterval(() => {
+            // 如果雨点到达底部，则清除定时器并移除雨点
+            if (parseInt(rain.style.top) > boxHeight) {
+                clearInterval(timer);
+                box.removeChild(rain);
+            }
+            // 增加雨点的下落速度
+            race++;
+            rain.style.top = parseInt(rain.style.top) + race + 'px';
+        }, 20);
+    }, 50);
+*/
+
+
+
+
+    //判断url，添加主题------------------------------------------------------------------------
+
+
+    let currentUrl = window.location.pathname;
+
+    if (currentUrl.includes('/index.html') || currentUrl === "/" || currentUrl.includes('/page')) {
+
+        console.log('应用主页主题');
+
+
+        //主页主题------------------------------------------------------------------------------
+        let style = document.createElement("style");
+        style.innerHTML = `
+        
+        /* header布局*/
+        .blogTitle {
+            display: unset;
+        }
+        
+        #header {
+            height: 340px;
+        }
+        
+        #header h1 {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .title-right {
+            margin: unset;
+            margin-top: 295px;
+            margin-left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .avatar {
+            width: 200px;
+            height: 200px;
+        }
+        
+        #header h1 a {
+            margin-top: 30px;
+            font-family: fantasy;
+            margin-left: unset;
+        }
+        
+        /* 背景图片 */
+        html {
+            background: url('https://img-zhu0nan-xyz.pages.dev/file/178ab5cd3d7043fd84696.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+        
+        /* 主体布局 */
+        body {
+            margin: 30px auto;
+            padding: 20px;
+            font-size: 16px;
+            font-family: sans-serif;
+            line-height: 1.25;
+            background: rgba(255, 255, 255, 0.8); /* 白色背景，透明度80% */
+            border-radius: 10px; /* 圆角边框 */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加阴影 */
+            overflow: auto;
+        }
+        
+        .SideNav {
+            background: rgba(255, 255, 255, 0.6); /* 白色背景，透明度60% */
+            border-radius: 10px; /* 圆角边框 */
+            min-width: unset;
+        }
+        
+        .SideNav-item:hover {
+            background-color: #c3e4e3;
+            border-radius: 10px;
+            transform: scale(1.02);
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .SideNav-item {
+            transition: 0.5s;
+        }
+        
+        /* 分页条 */
+        .pagination a:hover, .pagination a:focus, .pagination span:hover, .pagination span:focus, .pagination em:hover, .pagination em:focus {
+            border-color: rebeccapurple;
+        }
+        
+        /* 右上角按钮 */
+        div.title-right .btn {
+            display: inline-flex;
+            align-items: center;
+            width: auto;
+            height: 40px;
+            margin: 0 3px;
+            border-radius: 2em !important;
+            transition: 0.3s;
+        }
+        
+        div.title-right .btn:hover {
+            width: auto;
+            border-radius: 2em !important;
+            background-color: #3cd2cd;
+        }
+        
+        div.title-right .btn .btndescription {
+            display: none;
+            margin-left: 3px;
+            white-space: nowrap;
+            color: black;
+            font-weight: bold;
+        }
+        
+        div.title-right .btn:hover .btndescription {
+            display: inline;
+        }
+        
+        `;
+        document.head.appendChild(style);
+        
+        //右上角按钮描述
+        let topright_buttons = document.querySelectorAll(".title-right a.btn");
+        
+        topright_buttons.forEach(button => {
+            var title = button.getAttribute('title');
+            if (title) {
+                var btndescription = document.createElement('span');
+                btndescription.className = 'btndescription';
+                btndescription.textContent = title;
+                button.appendChild(btndescription);
+            }
+        });
+
+
+
+    
+    } else if (currentUrl.includes('/post/') || currentUrl.includes('/link.html') || currentUrl.includes('/about.html')) {
+        console.log('应用文章页主题');
+
+
+        //文章页主题------------------------------------------------------------------------------
+
+        let style = document.createElement("style");
+        style.innerHTML = `
+
+
+        /* 背景图片 */
+        html {
+            background: url('https://img-zhu0nan-xyz.pages.dev/file/178ab5cd3d7043fd84696.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* 主体布局 */
+        body {
+            min-width: 200px;
+            max-width: 1100px;
+            margin: 30px auto;
+            font-size: 16px;
+            font-family: sans-serif;
+            line-height: 1.25;
+            background: rgba(255, 255, 255, 0.85); /* 白色背景，透明度85% */
+            border-radius: 10px; /* 圆角边框 */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加阴影 */
+            overflow: auto;
+        }
+
+        @media (min-width: 1001px) {
+        body {
+            padding: 45px;
+        }
+        }
+
+        @media (max-width: 1000px) {
+        body {
+            padding: 20px;
+        }
+        }
+
+
+        /* markdown内容 */
+        .markdown-body img {
+            border-radius: 10px;
+            border: 2px solid #a3e0e4;
+        }
+
+        .markdown-alert {
+            border-radius: 10px;
+        }
+
+        .markdown-body .highlight pre, .markdown-body pre {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+        }
+
+        .markdown-body code, .markdown-body tt {
+            background-color: rgb(141 150 161 / 20%);
+        }
+
+        video {
+            border-radius: 10px;
+        }
+
+        /* 右上角按钮 */
+        div.title-right .btn {
+            display: inline-flex;
+            align-items: center;
+            width: auto;
+            height: 40px;
+            margin: 0 3px;
+            border-radius: 2em !important;
+            transition: 0.3s;
+        }
+
+        div.title-right .btn:hover {
+            width: auto;
+            border-radius: 2em !important;
+            background-color: #3cd2cd;
+        }
+
+        div.title-right .btn .btndescription {
+            display: none;
+            margin-left: 3px;
+            white-space: nowrap;
+            color: black;
+            font-weight: bold;
+        }
+
+        div.title-right .btn:hover .btndescription {
+            display: inline;
+        }
+
+        `;
+        document.head.appendChild(style);
+
+        //右上角按钮描述
+        let topright_buttons = document.querySelectorAll(".title-right a.btn");
+
+        topright_buttons.forEach(button => {
+            var title = button.getAttribute('title');
+            if (title) {
+                var btndescription = document.createElement('span');
+                btndescription.className = 'btndescription';
+                btndescription.textContent = title;
+                button.appendChild(btndescription);
+            }
+        });
+
+
+
+
+
+    } else if (currentUrl.includes('/tag.html')) {
+        console.log('应用搜索页主题');
+
+        // 搜索页主题--------------------------------------------------------------------
+        let style = document.createElement("style");
+        style.innerHTML = `
+        
+        /* header布局*/
+        
+        .title-right {
+            align-items: flex-end;
+        }
+
+        @media (max-width: 600px) {
+            .tagTitle {
+                display: unset;
+                font-size: 14px;
+                white-space: unset;
+            }
+        }
+        
+        
+        /* 背景图片 */
+        html {
+            background: url('https://img-zhu0nan-xyz.pages.dev/file/178ab5cd3d7043fd84696.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+        
+        /* 主体布局 */
+        body {
+            margin: 30px auto;
+            padding: 20px;
+            font-size: 16px;
+            font-family: sans-serif;
+            line-height: 1.25;
+            background: rgba(255, 255, 255, 0.8); /* 白色背景，透明度80% */
+            border-radius: 10px; /* 圆角边框 */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加阴影 */
+            overflow: auto;
+        }
+        
+        .SideNav {
+            background: rgba(255, 255, 255, 0.6); /* 白色背景，透明度60% */
+            border-radius: 10px; /* 圆角边框 */
+            min-width: unset;
+        }
+        
+        .SideNav-item:hover {
+            background-color: #c3e4e3;
+            border-radius: 10px;
+            transform: scale(1.02);
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .SideNav-item {
+            transition: 0.5s;
+        }
+        
+        
+        /* 右上角按钮 */
+        div.title-right .btn {
+            display: inline-flex;
+            align-items: center;
+            width: auto;
+            height: 40px;
+            margin: 0 3px;
+            border-radius: 2em !important;
+            transition: 0.3s;
+        }
+        
+        div.title-right .btn:hover {
+            width: auto;
+            border-radius: 2em !important;
+            background-color: #3cd2cd;
+        }
+        
+        div.title-right .btn .btndescription {
+            display: none;
+            margin-left: 3px;
+            white-space: nowrap;
+            color: black;
+            font-weight: bold;
+        }
+        
+        div.title-right .btn:hover .btndescription {
+            display: inline;
+        }
+        
+        .subnav-search-input {
+            border-radius: 2em;
+            float: unset !important;
+        }
+        
+        .subnav-search-icon {
+            top: 9px;
+        }
+        
+        button.btn.float-left {
+            display: none;
+        }
+        
+        .subnav-search {
+            width: unset; 
+            height: 36px;
+        }
+        `;
+        document.head.appendChild(style);
+        
+        //右上角按钮描述
+        let topright_buttons = document.querySelectorAll(".title-right a.btn");
+        
+        topright_buttons.forEach(button => {
+            var title = button.getAttribute('title');
+            if (title) {
+                var btndescription = document.createElement('span');
+                btndescription.className = 'btndescription';
+                btndescription.textContent = title;
+                button.appendChild(btndescription);
+            }
+        });
+        
+        let input = document.getElementsByClassName("form-control subnav-search-input float-left")[0];
+        let button = document.getElementsByClassName("btn float-left")[0];
+        input.addEventListener("keyup", function(event) {
+            event.preventDefault();
+            if (event.keyCode === 13) {
+                button.click();
+            }
+        });
+
+    
+
+
+
+    } else {
+        console.log('未应用主题');
     }
-  });
-  const search = document.querySelector('.subnav-search-input');
-  search?.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.isComposing) {
-      event.preventDefault();
-      search.closest('.subnav-search').querySelector('button').click();
-    }
-  });
-});
+
+
+
+
+
+
+
+
+
+
+
+})
