@@ -108,42 +108,40 @@ document.addEventListener('DOMContentLoaded', function() {
         let style = document.createElement("style");
         style.innerHTML = `
         
-        /* header布局*/
-        .blogTitle {
-            display: unset;
-        }
-        
-        #header {
-            height: 340px;
-        }
-        
-        #header h1 {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
+        /* 首页头像、站名和导航 */
+        #header, #header .title-left {
             display: flex;
             flex-direction: column;
             align-items: center;
+            gap: 14px;
         }
-        
-        .title-right {
-            margin: unset;
-            margin-top: 295px;
-            margin-left: 50%;
-            transform: translateX(-50%);
+
+        #header {
+            padding-block: 8px 18px;
         }
-        
-        .avatar {
-            width: 200px;
-            height: 200px;
+
+        #header #avatarImg {
+            width: clamp(112px, 22vw, 168px);
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 50%;
         }
-        
-        #header h1 a {
-            margin-top: 30px;
-            font-family: fantasy;
-            margin-left: unset;
+
+        #header .blogTitle {
+            display: block;
+            margin: 0;
+            font-size: clamp(26px, 5vw, 36px);
+            line-height: 1.3;
+            white-space: nowrap;
         }
-        
+
+        #header .title-right {
+            margin: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
         /* 背景图片 */
         html {
             background: url('https://img-zhu0nan-xyz.pages.dev/file/178ab5cd3d7043fd84696.png') no-repeat center center fixed;
