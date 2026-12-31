@@ -113,10 +113,55 @@ html body {
   #header .subnav-search-input {width:100px}
   #header .title-right a.btn {flex-shrink:0}
 }
+
+/* 首页和分页共用一块磨砂面板，保留页头和题记的留白。 */
+.journal-panel {
+  --glass: rgb(255 255 255 / .85);
+  --tint: linear-gradient(125deg, #fff0f780, transparent 38%, #f1ebff80);
+  padding: 10px clamp(16px, 2vw, 30px) 18px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: 20px;
+  background: var(--tint), var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 #ffffff80, 0 12px 42px #80579616, 0 2px 8px #bc558309;
+}
+html[data-color-mode="dark"] .journal-panel {
+  --glass: rgb(37 30 49 / .88);
+  --tint: linear-gradient(125deg, #67284930, transparent 38%, #54358236);
+  box-shadow: inset 0 1px 0 #ffffff0a, 0 14px 42px #0904104d;
+}
+#content .journal-panel .SideNav-item:is(:hover,:focus-visible) {
+  background: linear-gradient(105deg, var(--pink), var(--wash));
+  border-radius: 10px;
+}
+.journal-panel .paginate-container {margin: 18px 0 0}
+.journal-panel .pagination {display:flex;justify-content:center;gap:14px}
+.journal-panel .pagination :is(a,span) {
+  margin:0; padding:8px 18px; border:1px solid var(--line);
+  border-radius:24px; font-size:14px; line-height:22px;
+}
+.journal-panel .pagination span {color:var(--muted);opacity:.7}
+.journal-panel .pagination a {background:var(--wash);color:var(--accent)}
+.journal-panel .pagination a:hover {background:var(--pink);color:var(--rose)}
+@media(max-width:700px) {
+  .journal-panel {padding:5px 12px 14px;border-radius:16px}
+  .journal-panel .pagination {gap:8px}
+  .journal-panel .pagination :is(a,span) {padding:8px 14px}
+}
 @media(prefers-reduced-motion:reduce){#content .SideNav-item{transition:none}}
 `;
 document.addEventListener('DOMContentLoaded', () => {
   document.head.appendChild(journalStyle);
+  const list = document.querySelector('#header:has(.blogTitle) + #content > nav.SideNav');
+  if (list) {
+    const pages = list.nextElementSibling;
+    const panel = document.createElement('div');
+    panel.className = 'journal-panel';
+    list.before(panel);
+    panel.append(list);
+    if (pages?.matches('nav.paginate-container')) panel.append(pages);
+  }
   document.querySelectorAll('.title-right a[title]').forEach(link => {
     link.setAttribute('aria-label', link.title);
     if (!link.hasAttribute('href')) {
